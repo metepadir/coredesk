@@ -236,6 +236,32 @@ jobs:
           [IO.File]::WriteAllText($f, $t, (New-Object System.Text.UTF8Encoding $false))
           Write-Host 'config.rs guncellendi (sunucu ve anahtar)'
 
+      - name: Set Core Desk name and icon
+        shell: pwsh
+        env:
+          CD_ICO_B64: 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
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = New-Object System.Text.UTF8Encoding $false
+          $f = 'libs/hbb_common/src/config.rs'
+          $t = [IO.File]::ReadAllText($f)
+          $a = 'pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());'
+          if (-not $t.Contains($a)) { throw 'APP_NAME satiri bulunamadi' }
+          $t = $t.Replace($a, 'pub static ref APP_NAME: RwLock<String> = RwLock::new("Core Desk".to_owned());')
+          [IO.File]::WriteAllText($f, $t, $utf8)
+          $rc = 'flutter/windows/runner/Runner.rc'
+          $r = [IO.File]::ReadAllText($rc)
+          $r2 = $r.Replace('"FileDescription", "RustDesk Remote Desktop"', '"FileDescription", "Core Desk"').Replace('"ProductName", "RustDesk"', '"ProductName", "Core Desk"')
+          if ($r2 -eq $r) { Write-Warning 'Runner.rc degismedi' }
+          [IO.File]::WriteAllText($rc, $r2, (New-Object System.Text.UTF8Encoding $true))
+          $bytes = [Convert]::FromBase64String($env:CD_ICO_B64)
+          if ($bytes.Length -ne 2460) { throw ('Ikon bozuk, boyut ' + $bytes.Length) }
+          foreach ($p in @('res/icon.ico','res/tray-icon.ico','flutter/windows/runner/resources/app_icon.ico')) {
+            if (Test-Path $p) { [IO.File]::WriteAllBytes($p, $bytes); Write-Host ('ikon yazildi: ' + $p) }
+          }
+          Write-Host 'Ad ve ikon guncellendi (Core Desk)'
+
+
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
