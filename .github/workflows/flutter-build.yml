@@ -219,6 +219,23 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
+      - name: Set Core Desk server and key
+        shell: pwsh
+        env:
+          CD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
+          CD_KEY: ${{ secrets.RS_PUB_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:CD_SERVER) -or [string]::IsNullOrWhiteSpace($env:CD_KEY)) { throw 'RENDEZVOUS_SERVER veya RS_PUB_KEY secret bos' }
+          $f = 'libs/hbb_common/src/config.rs'
+          $t = Get-Content $f -Raw
+          $a = 'pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];'
+          $b = 'pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";'
+          if (-not ($t.Contains($a) -and $t.Contains($b))) { throw 'config.rs icinde beklenen satirlar bulunamadi' }
+          $t = $t.Replace($a, 'pub const RENDEZVOUS_SERVERS: &[&str] = &["' + $env:CD_SERVER + '"];')
+          $t = $t.Replace($b, 'pub const RS_PUB_KEY: &str = "' + $env:CD_KEY + '";')
+          [IO.File]::WriteAllText($f, $t, (New-Object System.Text.UTF8Encoding $false))
+          Write-Host 'config.rs guncellendi (sunucu ve anahtar)'
+
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
