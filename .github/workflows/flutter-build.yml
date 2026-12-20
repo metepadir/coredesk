@@ -475,6 +475,21 @@ jobs:
           [IO.File]::WriteAllText($f, $h, $utf8)
           Write-Host 'Core Desk ekranlar v3 uygulandi'
 
+      - name: Core Desk customer mode
+        if: hashFiles('customer-mode.txt') != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = New-Object System.Text.UTF8Encoding $false
+          $f = 'libs/hbb_common/src/config.rs'
+          $t = [IO.File]::ReadAllText($f)
+          $pat = 'pub fn is_incoming_only\(\) -> bool \{[\s\S]*?\n\}'
+          if (-not [regex]::IsMatch($t, $pat)) { throw 'is_incoming_only bulunamadi' }
+          $t = [regex]::Replace($t, $pat, "pub fn is_incoming_only() -> bool {`n    true`n}")
+          [IO.File]::WriteAllText($f, $t, $utf8)
+          Write-Host 'Musteri modu: sadece gelen baglanti'
+
+
 
 
       - name: Restore bridge files
