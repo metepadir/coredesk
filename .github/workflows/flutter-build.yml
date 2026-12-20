@@ -261,6 +261,125 @@ jobs:
           }
           Write-Host 'Ad ve ikon guncellendi (Core Desk)'
 
+      - name: Set Core Desk theme and footer
+        shell: pwsh
+        env:
+          CD_LOGO_B64: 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
+          CD_PCT_B64: iVBORw0KGgoAAAANSUhEUgAAAE8AAAAsCAMAAAATihVAAAAAYFBMVEUAAACYoqrY2t9oi5yrydSousNYeYsVdHsxbosZaKEcaI4eaI1e0OVTtNFYqqxp7/hir8cxja5dbnoE+/wgmrLx//8OTXMlW3kojK4KJ3U2iaZRrMpg1+swqtAQVXx6f38JOWDvAAAAIHRSTlMA/v38/v7+CfMUXJuenQQS9Zr+AxYEle1fBudcVxhiAgUvlC0AAAP+SURBVHjalZaLlqMgDEBDQR5aq1attbbT///LTQJYsLo7m3PGOdZwCeQJy7mu63Mmdb00I8AF/1jGCz2bJ39CZTAwPutVOZHzAl2rdqRo6waJEInP8/pJyBKebaF2l3XQiVOQohCiKOKbamtAQwg6PkGxgiCRFSytOu2KqFYewkm/KNSH+IQRz4w0/k0xTjwGkEWilgru1UWLPE8kiqpdRhjPoAqhVp7soD7CZTwi5gYK62CslfK78FchrWvQPKUOz/vh+fsRIsedRDCbuNqWAEKJo/vrADxPo8hVGCnvjPO7oHVSa4tbLFJHmfzWV0sv1lqNl+FdhycvUe4o+K+yWpzkA9e267VpW1WlQ3+Xq/wEnv35+cE3fkIdeHdIxJW4l4OmjW7Aczr+YlK1yp/NvpLfzoEH5mKMcc7hE+PYPDo+LfOkrZD2RgXaywR5m8hzM77OKKgQeBhrmYHgXA+tD0xBTsgMY3mv9rnk64fXpMqkEK6CcA5gjxfub0h49a59mGb9S65Buoc74IV4aXcWtDEMjfkr75HyQjzLpJp4+9ZI6jZfvvwrM544KR8vm1VNPO4AR+JtUY8X9AmvoCq15eGL56lH/y+ezHk+/nPeiB4ouBhiiTwwsNnnSYx+Pen0/nqYMdWoCqCj7kfX14QbVm2T8fQ03Up04dBcWPhnxhER3NF5mUdlOOOBnMovzaUNONFCHucbHlD1Qd748XnFgLTH1USTobq7Q280mFusAylvphxpCy+Kn+yfgLvDr3jvNDT82k8xjYKp0WFd+D+eAXLwNwxLurBVKDZHvIKs2NiHAaNzkqed5IS45SsRMx4VeuJ9/DvYb1xBvYlbzyJFFq0b/8orimj7RKPEFRvbuC1yScbOLeRRQKe8Tz2oJPsSg3qyXh4ovvUQDn38lXD9JfLwuMh75TxuOBW3J5ZhIJhxD3kKqZ0D+1j9O0rVK93IF0+Wm+o3w2yF771Yj1556VkYSjwp9S5Pl9zcWPxXA6X2cUnAIWbdOMDYocmmN34t3tewx/u6795ZyQZo2S50Xxe4DLiwwQjDnoJdNZ7tdzwHpWXcVWNZaFavyjBmzeva3/EQeNN04VcEFi2cn88n1Yo4Vo7Yj/7G+4qyGcykOcS0pAkrDrwiejDy3JZXFHKHh1rGEpBHr5A4YezE9DGRZ3Me9aNizz4GkoXEE+sYyIMl4f6fF44so31hGsaJhhm3lddveLv+8D6ZcRrUa6UgHibnbcY5C26cj1veiabhIx6dxNwm/akZNFkavgq070TlPD+vvU7oQVse1nVMZldhneB6a+1EhYcTHCqKJVyb8sob3EgMd5J9E1F7duW967r7HY8J77C8rG60ukrGpT8BCznBztpyIQAAAABJRU5ErkJggg==
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = New-Object System.Text.UTF8Encoding $false
+          function Sha($b) { return ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($b)) -replace '-','').ToLower() }
+          function Rep([string]$t, [string]$old, [string]$new, [string]$what) {
+            if (-not $t.Contains($old)) { throw ($what + ' bulunamadi') }
+            return $t.Replace($old, $new)
+          }
+          function RepRe([string]$t, [string]$pat, [string]$new, [string]$what) {
+            if (-not [regex]::IsMatch($t, $pat)) { throw ($what + ' bulunamadi') }
+            return [regex]::Replace($t, $pat, $new)
+          }
+          $logo = [Convert]::FromBase64String($env:CD_LOGO_B64)
+          if ((Sha $logo) -ne 'b700c7bd9c0962105a6ce90bf6d582b8a91859ddfa9554920bc13b4981b9c908') { throw 'logo bozuk' }
+          $pct = [Convert]::FromBase64String($env:CD_PCT_B64)
+          if ((Sha $pct) -ne '55006cda15702f3446933ff0ba258d77f64058ac5d5d1ca911bd5a0f18b2c643') { throw 'pct logo bozuk' }
+          foreach ($n in @('logo.png','logo_dark.png','logo_light.png')) { [IO.File]::WriteAllBytes('flutter/assets/' + $n, $logo) }
+          [IO.File]::WriteAllBytes('flutter/assets/cd_pct.png', $pct)
+          $f = 'flutter/lib/common.dart'
+          $t = [IO.File]::ReadAllText($f)
+          $t = Rep $t 'static const Color accent = Color(0xFF0071FF);' 'static const Color accent = Color(0xFF19D3C5);' 'accent'
+          $t = Rep $t 'static const Color accent50 = Color(0x770071FF);' 'static const Color accent50 = Color(0x7719D3C5);' 'accent50'
+          $t = Rep $t 'static const Color accent80 = Color(0xAA0071FF);' 'static const Color accent80 = Color(0xAA19D3C5);' 'accent80'
+          $t = Rep $t 'scaffoldBackgroundColor: Color(0xFF18191E),' 'scaffoldBackgroundColor: Color(0xFF07111F),' 'scaffold'
+          $t = Rep $t 'dialogBackgroundColor: Color(0xFF18191E),' 'dialogBackgroundColor: Color(0xFF07111F),' 'dialog'
+          $t = RepRe $t 'ColorScheme\.dark\(\s*primary: Colors\.blue,' 'ColorScheme.dark(primary: Color(0xFF19D3C5),' 'primary'
+          $t = Rep $t 'return themeModeFromString(bind.mainGetLocalOption(key: kCommConfKeyTheme));' 'final String cdTheme = bind.mainGetLocalOption(key: kCommConfKeyTheme); if (cdTheme.isEmpty || cdTheme == "system") { return ThemeMode.dark; } return themeModeFromString(cdTheme);' 'tema'
+          [IO.File]::WriteAllText($f, $t, $utf8)
+          $f = 'flutter/lib/desktop/pages/desktop_home_page.dart'
+          $h = [IO.File]::ReadAllText($f)
+          $h = RepRe $h 'fontSize: 22,\s*\),(?=\s*\)\.workaroundFreezeLinuxMint)' 'fontSize: 22, color: MyTheme.accent, fontWeight: FontWeight.w600),' 'kimlik rengi'
+          $h = Rep $h 'style: TextStyle(fontSize: 15),' 'style: TextStyle(fontSize: 15, color: Color(0xFFF5B83D), fontWeight: FontWeight.w700, letterSpacing: 1),' 'sifre rengi'
+          $h = RepRe $h 'return _buildBlock\(\s*child: Row\(' 'return _buildBlock(child: _cdWrap(Row(' 'sarmal 1'
+          $h = RepRe $h 'buildRightPane\(context\)\),\s*\],\s*\)\);' 'buildRightPane(context)), ], )));' 'sarmal 2'
+          $methods = @'
+            Widget _cdWrap(Widget body) {
+              return Column(children: [
+                Expanded(child: body),
+                _cdFooter(),
+              ]);
+            }
+
+            Widget _cdLink(String url, List<Widget> kids) {
+              return MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: () => launchUrl(Uri.parse(url)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: kids),
+                ),
+              );
+            }
+
+            Widget _cdFooter() {
+              const gold = Color(0xFFF5B83D);
+              const teal = Color(0xFF19D3C5);
+              const line = Color(0xFF16283C);
+              return Container(
+                height: 38,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: const BoxDecoration(
+                  color: Color(0xFF050D18),
+                  border: Border(top: BorderSide(color: line, width: 1)),
+                ),
+                child: Row(children: [
+                  _cdLink('https://premiumcore.com.tr', [
+                    ShaderMask(
+                      shaderCallback: (r) => const LinearGradient(
+                          colors: [Color(0xFFF7D774), Color(0xFFC98F1E)]).createShader(r),
+                      child: const Text('PC',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1)),
+                    ),
+                    const SizedBox(width: 8),
+                    const Text('PREMIUMCORE ',
+                        style: TextStyle(
+                            color: gold,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1)),
+                    const Text('TEKNOLOJ\u0130',
+                        style: TextStyle(
+                            color: teal,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1)),
+                  ]),
+                  Container(
+                      width: 1,
+                      height: 18,
+                      margin: const EdgeInsets.symmetric(horizontal: 14),
+                      color: line),
+                  _cdLink('https://pctyazilim.com', [
+                    Image.asset('assets/cd_pct.png',
+                        height: 16, filterQuality: FilterQuality.medium),
+                    const SizedBox(width: 8),
+                    const Text('YAZILIM',
+                        style: TextStyle(
+                            color: Color(0xFFA9C4D8),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 2)),
+                  ]),
+                ]),
+              );
+            }
+
+          '@
+          $h = Rep $h 'Widget _buildBlock({required Widget child}) {' ($methods + '  Widget _buildBlock({required Widget child}) {') 'buildBlock'
+          [IO.File]::WriteAllText($f, $h, $utf8)
+          Write-Host 'Core Desk tema ve alt cubuk uygulandi'
+
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
