@@ -247,11 +247,11 @@ jobs:
           $t = [IO.File]::ReadAllText($f)
           $a = 'pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());'
           if (-not $t.Contains($a)) { throw 'APP_NAME satiri bulunamadi' }
-          $t = $t.Replace($a, 'pub static ref APP_NAME: RwLock<String> = RwLock::new("Core Desk".to_owned());')
+          $t = $t.Replace($a, 'pub static ref APP_NAME: RwLock<String> = RwLock::new("CoreDesk".to_owned());')
           [IO.File]::WriteAllText($f, $t, $utf8)
           $rc = 'flutter/windows/runner/Runner.rc'
           $r = [IO.File]::ReadAllText($rc)
-          $r2 = $r.Replace('"FileDescription", "RustDesk Remote Desktop"', '"FileDescription", "Core Desk"').Replace('"ProductName", "RustDesk"', '"ProductName", "Core Desk"')
+          $r2 = $r.Replace('"FileDescription", "RustDesk Remote Desktop"', '"FileDescription", "CoreDesk"').Replace('"ProductName", "RustDesk"', '"ProductName", "CoreDesk"')
           if ($r2 -eq $r) { Write-Warning 'Runner.rc degismedi' }
           [IO.File]::WriteAllText($rc, $r2, (New-Object System.Text.UTF8Encoding $true))
           $bytes = [Convert]::FromBase64String($env:CD_ICO_B64)
