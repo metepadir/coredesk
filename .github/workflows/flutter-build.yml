@@ -380,6 +380,48 @@ jobs:
           [IO.File]::WriteAllText($f, $h, $utf8)
           Write-Host 'Core Desk tema ve alt cubuk uygulandi'
 
+      - name: Set Core Desk screens v2
+        shell: pwsh
+        env:
+          CD_ICON_B64: iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUJGiwgXWUAAARd4NRVTDDyzWKlkVPlpjAupKDks0wQMEOUci4z0MVb0rEGFylZakz+uNfmAAAAEHRSTlP+/wP/////////+f///1P/9Ev+dwAAAmBJREFUeNq9lT9oE3EUxz/3S5pIKMkdJ6WKlONGS6sVB4Mgh1Sk6HCDrRQF69C4iISiglsKDhWHFmy1dEoHl7hIwekyJJsianUuoWZSW2iKSUv/0OvQJCaX3J2D+J3u/d73ft/33u+930/Sgc6Vl5GtMZwoGgC6LvozadqiqOm6pMPUCC7QQcD7LTc/64DWn8YdRYE47eFH6AGpvOdBsGN4KkARzdOP4Jc3IUqEf4BFGQBFURRFccYsQWTnbMPCZ9sRZZpXfXUrk0mfk5sJQZgoRWvWeZgIP25mpFEHGnVVqSVGdaDROpV3VsoJw4+ANyHiQ4iE8sstaTYi9ImORM1YMHJOQrfVtwXDVWv4Yg4kUHu+1Or+7eAMcilUHZHA+lquuQ7qV1KTlGI1+fEZR6FUkKVU7E7NHpptyULamZ73SDMi29c/lDzrkApe2qHiTljldjDsucP8tfEnTT8ggHC9H+Sfk93T23X/wVGp555/V44WSmwoMXv6o0Ni1FzSey1rqdf6vdy1UR6x047DsueSkGVvPzv1drfr7ub9ltP8cSIJiJ5nUBnbdJnFRUXNn8xQGWms09WH9eM+di8VDD8oyGZMbt9Rr3sHjeCFp8nWras73JCvAB0zcTeCvfGXXZ1rspP74By00fAtYO+dCZCNm86uprO0AIMr61mAoNkm6EQCeHQTLMsyXOdtaLb+GWjjHtQDfduFP1eQE6EXUIC46TrdOQqA2XY2AXbX3vB/sep3mfs9ByLqJ+BzzWlC07wVxEHUR0GUPfKIGgi47E44DgJW+93fRBCglV0YRQM4BI21mIMJjPhyAAAAAElFTkSuQmCC
+          CD_PC_B64: iVBORw0KGgoAAAANSUhEUgAAADcAAAAoBAMAAACodX87AAAAMFBMVEUCAQHQqlnw4JOZbCmsllMJdnbox3WxhDoplpZdjXIsmZ0TYmsfcHBn0slUqpwhYmeZLdjzAAAAEHRSTlMA/P39/QX9/fL7qJn03u9oX9/9EAAAAqhJREFUeNpVk09oE0EUh7+d7IiJpnFtKuJB7EZFlNLFVlTwkGgs/sOOYDxqURFPoih4Ehe8FBSsNxHBIB4EPaxgL6aiWFGRBlZ7EaGwaA+e3GCVBiepHjZps3N6M9/85r33e4yR9iGX9oEc7TXTio1Hb7QHSDWx8DInNeAP5plIz0mNaOIBaK8o9qNRmJf75/osEw1CUlIAGrADPD/zu5j3YU0KRAOkaicrQ2GwEcUnXEwmCCHhVJ8ce73MxUhQpOkjFaMI4GZl/krxasXhG4w4NO0r4Q3FxNqyCQxn5zEylxsbTrrLvIG+jds/VKzmHeojPLTtIEqSeQ2brWI+A2Sm9vbeBmHbSCgpSR3OZbM3kVKywt1SUzy07VapEj73Wgdq0a7uSsSiZ2iFQ+JAT3Sz2zlMhxKwe7O0mlaAAALZYl2QityEcQWmWWwsCn9l2fqtncQDsfDkOUvu5etyKQkCFhY3e6FM5zIPTrmt2ynDzroxmJx6tTgU6/T6GONWrR2ljcLqtXFYg66fATMzvjkwUAhizIDZEQD+1cxU7n4MCjU7HIZhGIY162vvj/ir4sUpAIqWVT32/gZuZ59GciuAma5SWjg/mArWdLY5D2b+bxn4PnmEB0Oxd8s7r95n5RjLR0fHWZ7YjepQmvmPG/XbPf16CPiS++u2PZIaQdP/IwuyMASKZ3nWdcyeR5Y1JkGWSsDbbmd3ZL3qCiSYEYxOkt0DiXtRPHsUJTqLG58fxLkXAPhnNgeeiA1QXoN/Y2nwLzWnLxBT6sN1qkyete070zjbyjGIN6wcn3dh6DVp2iNiVYzu3zHdR+MMUP3Sgxmfg/cqOe0AsOv6DiVqcVoYTlaZrLFr3yY84+lxkHqpXq0/vVkhD9292KNBVypep1SReTzqRv/hP8ic2yud1O3EAAAAAElFTkSuQmCC
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = New-Object System.Text.UTF8Encoding $false
+          function Sha($b) { return ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($b)) -replace '-','').ToLower() }
+          function Rep([string]$t, [string]$old, [string]$new, [string]$what) {
+            if (-not $t.Contains($old)) { throw ($what + ' bulunamadi') }
+            return $t.Replace($old, $new)
+          }
+          function RepRe([string]$t, [string]$pat, [string]$new, [string]$what) {
+            if (-not [regex]::IsMatch($t, $pat)) { throw ($what + ' bulunamadi') }
+            return [regex]::Replace($t, $pat, $new)
+          }
+          $ico = [Convert]::FromBase64String($env:CD_ICON_B64)
+          if ((Sha $ico) -ne 'd27698a7a373ce630d683885479ca883a09fb64ff81957505032cf8ca071b4a5') { throw 'ikon bozuk' }
+          $pc = [Convert]::FromBase64String($env:CD_PC_B64)
+          if ((Sha $pc) -ne 'ca7763557a7957bd3b54008eb54ac5b096a6625122fc484fddafda5015ee3d9e') { throw 'pc logo bozuk' }
+          [IO.File]::WriteAllBytes('flutter/assets/icon.png', $ico)
+          [IO.File]::WriteAllBytes('flutter/assets/cd_pc.png', $pc)
+          $f = 'flutter/lib/desktop/pages/desktop_home_page.dart'
+          $h = [IO.File]::ReadAllText($f)
+          $h = RepRe $h 'Color\.fromARGB\(255, 226, 66, 188\),\s*Color\.fromARGB\(255, 244, 114, 124\),' 'Color(0xFF0E2437), Color(0xFF123447),' 'kutu rengi'
+          $h = RepRe $h 'BoxDecoration\(\s*gradient: LinearGradient\(' 'BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0x6619D3C5)), gradient: LinearGradient(' 'kutu cerceve'
+          $h = Rep $h 'width: isIncomingOnly ? 280.0 : 200.0,' 'width: 280.0,' 'sol genislik'
+          $h = RepRe $h 'if \(!isOutgoingOnly\)\s*Align\(' 'if (false) Align(' 'baslik'
+          $h = Rep $h 'translate("desk_tip"),' '"Bu bilgisayara ba\u011flan\u0131labilmesi i\u00e7in kimli\u011finizi ve \u015fifrenizi destek ekibine iletin.",' 'ipucu'
+          $h = RepRe $h 'margin: const EdgeInsets\.only\(left: 20, right: 11\),\s*height: 57,' 'margin: const EdgeInsets.fromLTRB(16, 6, 16, 6), padding: const EdgeInsets.only(left: 12, right: 6), decoration: BoxDecoration(color: const Color(0xFF0B1B2E), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFF16283C))), height: 72,' 'kimlik kart'
+          $h = Rep $h 'margin: EdgeInsets.only(left: 20.0, right: 16, top: 13, bottom: 13),' 'margin: EdgeInsets.fromLTRB(16, 6, 16, 6), padding: EdgeInsets.only(left: 12, right: 6, top: 6, bottom: 6), decoration: BoxDecoration(color: Color(0xFF0B1B2E), borderRadius: BorderRadius.circular(12), border: Border.all(color: Color(0xFF16283C))),' 'sifre kart'
+          $h = RepRe $h 'BoxDecoration\(color: MyTheme\.accent\)' 'BoxDecoration(color: Colors.transparent)' 'cubuk'
+          $h = RepRe $h "ShaderMask\(\s*shaderCallback[\s\S]*?child: const Text\('PC',[\s\S]*?letterSpacing: 1\)\),\s*\)," "Image.asset('assets/cd_pc.png', height: 22, filterQuality: FilterQuality.medium)," 'pc logo'
+          [IO.File]::WriteAllText($f, $h, $utf8)
+          $f = 'flutter/lib/desktop/pages/connection_page.dart'
+          $c = [IO.File]::ReadAllText($f)
+          $c = RepRe $c 'offstage: !\(!_svcStopped\.value &&\s*stateGlobal\.svcStatus\.value == SvcStatus\.ready &&\s*_svcIsUsingPublicServer\.value\),' 'offstage: true,' 'sunucu reklami'
+          $c = Rep $c 'getConnectionPageTitle(context, false).marginOnly(bottom: 15),' 'const Text("Uzak bilgisayara ba\u011flan", style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)).marginOnly(bottom: 15),' 'baslik'
+          [IO.File]::WriteAllText($f, $c, $utf8)
+          Write-Host 'Core Desk ekranlar v2 uygulandi'
+
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
