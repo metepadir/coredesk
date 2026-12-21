@@ -475,6 +475,24 @@ jobs:
           [IO.File]::WriteAllText($f, $h, $utf8)
           Write-Host 'Core Desk ekranlar v3 uygulandi'
 
+      - name: Set Core Desk screens v4
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = New-Object System.Text.UTF8Encoding $false
+          function RepRe([string]$t, [string]$pat, [string]$new, [string]$what) {
+            if (-not [regex]::IsMatch($t, $pat)) { throw ($what + ' bulunamadi') }
+            return [regex]::Replace($t, $pat, $new)
+          }
+          $f = 'flutter/lib/desktop/pages/desktop_home_page.dart'
+          $h = [IO.File]::ReadAllText($f)
+          $h = RepRe $h '(?s)(height: 38,\s*padding: const EdgeInsets\.symmetric\(horizontal: 14\),\s*decoration: const BoxDecoration\(.*?\),\s*)child: Row\(children: \[' '${1}child: LayoutBuilder(builder: (context, cs) => FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: SizedBox(width: cs.maxWidth >= 560 ? cs.maxWidth - 28 : null, child: Row(children: [' 'alt cubuk sarmal'
+          $h = RepRe $h "const Spacer\(\), const Text\('RustDesk taraf\\u0131ndan desteklenmektedir', style: TextStyle\(color: Color\(0xFF6F8AA3\), fontSize: 10\)\), \]\)," "if (cs.maxWidth >= 560) ...[const Spacer(), const Text('RustDesk taraf\u0131ndan desteklenmektedir', style: TextStyle(color: Color(0xFF6F8AA3), fontSize: 10))], ]))))," 'atif dar'
+          $h = RepRe $h 'windowManager\.setSize\(getIncomingOnlyHomeSize\(\)\);' 'windowManager.setSize(Size(getIncomingOnlyHomeSize().width, getIncomingOnlyHomeSize().height + 38));' 'pencere boyu'
+          [IO.File]::WriteAllText($f, $h, $utf8)
+          Write-Host 'Core Desk ekranlar v4 uygulandi'
+
+
       - name: Core Desk customer mode
         if: hashFiles('customer-mode.txt') != ''
         shell: pwsh
